@@ -44,11 +44,13 @@
 </div>
 
 <div id="langOverlay" class="overlay hidden">
-  <div class="panel">
-    <h1>🌍 Explorer World</h1>
+  <div class="panel hero-panel">
+    <div class="hero-globe">🌍</div>
+    <h1 class="hero-title">Explorer World</h1>
+    <p class="hero-tag" data-i18n="heroTag"></p>
     <h2 data-i18n="chooseLang"></h2>
     <div class="lang-grid" id="langGrid"></div>
-    <button id="langNext" class="primary" data-i18n="next"></button>
+    <button id="langNext" class="primary big" data-i18n="next"></button>
   </div>
 </div>
 
@@ -66,7 +68,9 @@
     <p class="lead" data-i18n="deviceHint"></p>
     <div class="device-grid">
       <button id="devicePhone" data-i18n="phone"></button>
+      <button id="deviceTablet" data-i18n="tablet"></button>
       <button id="deviceDesktop" data-i18n="desktop"></button>
+      <button id="deviceTV" data-i18n="tv"></button>
     </div>
   </div>
 </div>
@@ -77,7 +81,7 @@
     <p class="lead" data-i18n="tokenLead"></p>
     <p data-i18n-html="mapillaryLead"></p>
     <ol>
-      <li><span data-i18n="step1"></span> — <a href="https://www.mapillary.com/app/register" target="_blank" rel="noopener" data-i18n="linkRegister"></a></li>
+      <li><span data-i18n="step1"></span> — <a href="https://www.mapillary.com/app/signup" target="_blank" rel="noopener" data-i18n="linkRegister"></a></li>
       <li><span data-i18n-html="step2"></span> — <a href="https://www.mapillary.com/dashboard/developers" target="_blank" rel="noopener" data-i18n="linkDevelopers"></a></li>
       <li><span data-i18n="step3"></span></li>
     </ol>

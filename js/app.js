@@ -13,12 +13,12 @@ const LS = {
 };
 
 const LANGS = [
-  { code: 'en', name: 'English' },
-  { code: 'ru', name: 'Русский' },
-  { code: 'uk', name: 'Українська' },
-  { code: 'de', name: 'Deutsch' },
-  { code: 'es', name: 'Español' },
-  { code: 'fr', name: 'Français' },
+  { code: 'en', flag: '🇬🇧', name: 'English' },
+  { code: 'ru', flag: '🇷🇺', name: 'Русский' },
+  { code: 'uk', flag: '🇺🇦', name: 'Українська' },
+  { code: 'de', flag: '🇩🇪', name: 'Deutsch' },
+  { code: 'es', flag: '🇪🇸', name: 'Español' },
+  { code: 'fr', flag: '🇫🇷', name: 'Français' },
 ];
 
 const I18N = {
@@ -33,9 +33,9 @@ const I18N = {
     desktop: '🖥️ Computer',
     tokenLead: 'You are dropped at a random spot on Earth with a 360° panorama and have to guess where you are on the globe.',
     mapillaryLead: 'Panoramas come from the open service <b>Mapillary</b> (free). You only need a free token — it takes a minute:',
-    step1: 'Register on mapillary.com',
+    step1: 'Log in or create a free account on mapillary.com',
     linkRegister: 'Sign up',
-    step2: 'Open <b>For developers</b> and create a token',
+    step2: 'While logged in, open <b>For developers</b> and create a token',
     linkDevelopers: 'Developer dashboard',
     step3: 'Paste the token here — it stays only in your browser',
     tokenTrouble: 'Doesn\'t work?',
@@ -76,6 +76,9 @@ const I18N = {
     ft3: '🗺️ Not bad — a true explorer!',
     ft4: '🌍 Room to grow!',
     ft5: '🧳 At least you hit the right continent… almost',
+    heroTag: 'Explore the whole planet from your screen — guess where in the world you are.',
+    tablet: '📲 Tablet',
+    tv: '📺 TV',
     again: 'Play again',
   },
   ru: {
@@ -89,9 +92,9 @@ const I18N = {
     desktop: '🖥️ Компьютер',
     tokenLead: 'Ты оказываешься в случайной точке планеты с панорамой 360° и должен угадать, где ты, поставив метку на глобусе.',
     mapillaryLead: 'Панорамы предоставляет открытый сервис <b>Mapillary</b> (бесплатно). Нужен только бесплатный токен — это минута:',
-    step1: 'Зарегистрируйся на mapillary.com',
+    step1: 'Войди на mapillary.com или создай бесплатный аккаунт',
     linkRegister: 'Регистрация',
-    step2: 'Открой <b>For developers</b> и создай токен',
+    step2: 'Не выходя из аккаунта, открой <b>For developers</b> и создай токен',
     linkDevelopers: 'Кабинет разработчика',
     step3: 'Вставь токен сюда — он останется только в твоём браузере',
     tokenTrouble: 'Не получается?',
@@ -132,6 +135,9 @@ const I18N = {
     ft3: '🗺️ Неплохо, ты настоящий исследователь!',
     ft4: '🌍 Есть куда расти!',
     ft5: '🧳 Ну ты хотя бы попал на нужный континент… почти',
+    heroTag: 'Исследуй всю планету со своего экрана — угадывай, где ты на Земле.',
+    tablet: '📲 Планшет',
+    tv: '📺 Телевизор',
     again: 'Играть снова',
   },
   uk: {
@@ -145,9 +151,9 @@ const I18N = {
     desktop: '🖥️ Комп\'ютер',
     tokenLead: 'Ти опиняєшся у випадковій точці планети з панорамою 360° і маєш вгадати, де ти, поставивши позначку на глобусі.',
     mapillaryLead: 'Панорами надає відкритий сервіс <b>Mapillary</b> (безкоштовно). Потрібен лише безкоштовний токен — це хвилина:',
-    step1: 'Зареєструйся на mapillary.com',
+    step1: 'Увійди на mapillary.com або створи безкоштовний акаунт',
     linkRegister: 'Реєстрація',
-    step2: 'Відкрий <b>For developers</b> і створи токен',
+    step2: 'Не виходячи з акаунта, відкрий <b>For developers</b> і створи токен',
     linkDevelopers: 'Кабінет розробника',
     step3: 'Встав токен сюди — він залишиться лише у твоєму браузері',
     tokenTrouble: 'Не виходить?',
@@ -188,6 +194,9 @@ const I18N = {
     ft3: '🗺️ Непогано, ти справжній дослідник!',
     ft4: '🌍 Є куди рости!',
     ft5: '🧳 Ну ти хоч потрапив на потрібний континент… майже',
+    heroTag: 'Досліджуй усю планету зі свого екрана — вгадуй, де ти на Землі.',
+    tablet: '📲 Планшет',
+    tv: '📺 Телевізор',
     again: 'Грати ще',
   },
   de: {
@@ -201,9 +210,9 @@ const I18N = {
     desktop: '🖥️ Computer',
     tokenLead: 'Du wirst an einen zufälligen Ort der Erde mit einem 360°-Panorama versetzt und musst erraten, wo du bist.',
     mapillaryLead: 'Die Panoramen stammen vom offenen Dienst <b>Mapillary</b> (kostenlos). Du brauchst nur einen kostenlosen Token — eine Minute:',
-    step1: 'Registriere dich auf mapillary.com',
+    step1: 'Melde dich auf mapillary.com an oder erstelle ein kostenloses Konto',
     linkRegister: 'Registrieren',
-    step2: 'Öffne <b>For developers</b> und erstelle einen Token',
+    step2: 'Angemeldet: Öffne <b>For developers</b> und erstelle einen Token',
     linkDevelopers: 'Entwickler-Dashboard',
     step3: 'Füge den Token hier ein — er bleibt nur in deinem Browser',
     tokenTrouble: 'Klappt nicht?',
@@ -244,6 +253,9 @@ const I18N = {
     ft3: '🗺️ Nicht schlecht — ein echter Entdecker!',
     ft4: '🌍 Da geht noch mehr!',
     ft5: '🧳 Immerhin fast den richtigen Kontinent getroffen',
+    heroTag: 'Erkunde den ganzen Planeten vom Bildschirm — errate, wo auf der Welt du bist.',
+    tablet: '📲 Tablet',
+    tv: '📺 Fernseher',
     again: 'Nochmal spielen',
   },
   es: {
@@ -257,9 +269,9 @@ const I18N = {
     desktop: '🖥️ Ordenador',
     tokenLead: 'Te dejamos en un punto aleatorio del planeta con una panorámica de 360° y tienes que adivinar dónde estás en el globo.',
     mapillaryLead: 'Las panorámicas las ofrece el servicio abierto <b>Mapillary</b> (gratis). Solo necesitas un token gratuito — un minuto:',
-    step1: 'Regístrate en mapillary.com',
+    step1: 'Inicia sesión en mapillary.com o crea una cuenta gratuita',
     linkRegister: 'Registro',
-    step2: 'Abre <b>For developers</b> y crea un token',
+    step2: 'Con la sesión iniciada, abre <b>For developers</b> y crea un token',
     linkDevelopers: 'Panel de desarrollador',
     step3: 'Pega el token aquí — se queda solo en tu navegador',
     tokenTrouble: '¿No funciona?',
@@ -300,6 +312,9 @@ const I18N = {
     ft3: '🗺️ ¡Nada mal, todo un explorador!',
     ft4: '🌍 ¡Se puede mejorar!',
     ft5: '🧳 Al menos casi acertaste el continente…',
+    heroTag: 'Explora el planeta entero desde tu pantalla — adivina dónde estás.',
+    tablet: '📲 Tableta',
+    tv: '📺 TV',
     again: 'Jugar otra vez',
   },
   fr: {
@@ -313,9 +328,9 @@ const I18N = {
     desktop: '🖥️ Ordinateur',
     tokenLead: 'Tu es déposé à un endroit aléatoire de la planète avec une panorama à 360° et tu dois deviner où tu es sur le globe.',
     mapillaryLead: 'Les panoramas viennent du service ouvert <b>Mapillary</b> (gratuit). Il te faut juste un jeton gratuit — une minute :',
-    step1: 'Inscris-toi sur mapillary.com',
+    step1: 'Connecte-toi sur mapillary.com ou crée un compte gratuit',
     linkRegister: 'Inscription',
-    step2: 'Ouvre <b>For developers</b> et crée un jeton',
+    step2: 'Une fois connecté, ouvre <b>For developers</b> et crée un jeton',
     linkDevelopers: 'Espace développeur',
     step3: 'Colle le jeton ici — il reste dans ton navigateur',
     tokenTrouble: 'Ça ne marche pas ?',
@@ -356,6 +371,9 @@ const I18N = {
     ft3: '🗺️ Pas mal — un vrai explorateur !',
     ft4: '🌍 On peut encore progresser !',
     ft5: '🧳 Au moins tu as visé le bon continent… presque',
+    heroTag: 'Explore la planète entière depuis ton écran — devine où tu es.',
+    tablet: '📲 Tablette',
+    tv: '📺 TV',
     again: 'Rejouer',
   },
 };
@@ -602,8 +620,9 @@ function hideAllOverlays() {
 }
 
 function setDeviceClass() {
-  document.body.classList.toggle('device-mobile', state.device === 'phone');
-  document.body.classList.toggle('device-desktop', state.device === 'desktop');
+  document.body.classList.remove('device-mobile', 'device-tablet', 'device-desktop', 'device-tv');
+  const cls = state.device === 'phone' ? 'mobile' : state.device;
+  document.body.classList.add('device-' + cls);
   if (map) setTimeout(() => map.resize(), 150);
 }
 
@@ -613,7 +632,7 @@ function buildLangGrid() {
   LANGS.forEach((l) => {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.textContent = l.name;
+    btn.innerHTML = '<span class="flag">' + l.flag + '</span>' + l.name;
     btn.dataset.code = l.code;
     if (l.code === state.lang) btn.classList.add('sel');
     btn.addEventListener('click', () => {
@@ -957,8 +976,20 @@ function wireEvents() {
     onboardingDone();
   });
 
+  $('deviceTablet').addEventListener('click', () => {
+    state.device = 'tablet';
+    setDeviceClass();
+    onboardingDone();
+  });
+
   $('deviceDesktop').addEventListener('click', () => {
     state.device = 'desktop';
+    setDeviceClass();
+    onboardingDone();
+  });
+
+  $('deviceTV').addEventListener('click', () => {
+    state.device = 'tv';
     setDeviceClass();
     onboardingDone();
   });

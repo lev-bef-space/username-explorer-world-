@@ -47,7 +47,7 @@ html, body {
   border: 1px solid rgba(255,255,255,.14);
   border-radius: 999px;
   padding: 8px 14px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   backdrop-filter: blur(6px);
 }
@@ -81,7 +81,7 @@ html, body {
   position: absolute;
   top: 6px; left: 50%;
   transform: translateX(-50%);
-  font-size: 11px;
+  font-size: 12px;
   padding: 3px 10px;
   border-radius: 999px;
   background: rgba(0,0,0,.55);
@@ -155,7 +155,7 @@ html, body {
 }
 .panel h1 { margin: 0 0 12px; font-size: 26px; }
 .panel p { line-height: 1.5; margin: 10px 0; }
-.panel .lead { font-size: 15px; color: #c9d4ee; }
+.panel .lead { font-size: 16px; color: #c9d4ee; }
 .panel a { color: var(--accent); }
 .panel ol { line-height: 1.7; padding-left: 20px; }
 .panel .fine { font-size: 12px; color: #8ea0c0; }
@@ -168,7 +168,7 @@ html, body {
   border: 1px solid rgba(255,255,255,.2);
   background: rgba(0,0,0,.35);
   color: #fff;
-  font-size: 14px;
+  font-size: 15px;
 }
 #tokenError { color: #ff6b6b; font-size: 13px; min-height: 18px; margin-top: 6px; }
 
@@ -236,7 +236,7 @@ button.primary:hover { filter: brightness(1.1); }
   background: rgba(200, 40, 40, .92);
   padding: 10px 18px;
   border-radius: 10px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
 }
 
@@ -248,7 +248,7 @@ button.primary:hover { filter: brightness(1.1); }
   border-radius: 12px;
   background: transparent;
   color: #c9d4ee;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   cursor: pointer;
   font-family: inherit;
@@ -269,7 +269,7 @@ button.primary:hover { filter: brightness(1.1); }
   border: 1px solid rgba(255, 255, 255, .2);
   background: rgba(0, 0, 0, .3);
   color: #fff;
-  font-size: 15px;
+  font-size: 16px;
   cursor: pointer;
   font-family: inherit;
   transition: border-color .15s, background .15s;
@@ -285,7 +285,7 @@ button.primary:hover { filter: brightness(1.1); }
   max-height: 42vh;
   overflow: auto;
   text-align: left;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.6;
   color: #c9d4ee;
   background: rgba(0, 0, 0, .25);
@@ -297,7 +297,8 @@ button.primary:hover { filter: brightness(1.1); }
 .policy-text li { margin: 6px 0; }
 
 .device-grid {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 14px;
   margin: 18px 0 4px;
 }
@@ -308,7 +309,7 @@ button.primary:hover { filter: brightness(1.1); }
   border: 1px solid rgba(255, 255, 255, .2);
   background: rgba(0, 0, 0, .3);
   color: #fff;
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 700;
   cursor: pointer;
   font-family: inherit;
@@ -349,3 +350,122 @@ body.device-mobile #resultBanner {
 }
 body.device-mobile #mapHint { font-size: 10px; }
 body.device-mobile .lang-grid button { font-size: 16px; padding: 12px 6px; }
+
+/* ===================== Hero first screen (wow) ===================== */
+.hero-panel {
+  max-width: 660px;
+  text-align: center;
+  padding: 42px 44px 36px;
+  position: relative;
+  background: linear-gradient(160deg, rgba(18, 26, 56, .97), rgba(9, 13, 32, .97));
+  border-color: rgba(0, 229, 255, .3);
+  box-shadow: 0 0 70px rgba(0, 229, 255, .16), 0 30px 90px rgba(0, 0, 0, .7);
+}
+.hero-panel::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 20px;
+  padding: 2px;
+  background: linear-gradient(120deg, #00e5ff, #7c4dff, #ff4d9d, #00e5ff);
+  background-size: 300% 300%;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: heroBorder 9s linear infinite;
+  pointer-events: none;
+}
+@keyframes heroBorder {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.hero-globe {
+  font-size: 88px;
+  line-height: 1;
+  display: inline-block;
+  margin-bottom: 12px;
+  filter: drop-shadow(0 0 26px rgba(0, 229, 255, .55));
+  animation: heroFloat 4s ease-in-out infinite;
+}
+@keyframes heroFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+.hero-title {
+  margin: 0;
+  font-size: 46px;
+  font-weight: 900;
+  letter-spacing: .5px;
+  background: linear-gradient(90deg, #00e5ff, #7c4dff, #ff4d9d);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero-tag {
+  font-size: 18px;
+  color: #c9d4ee;
+  line-height: 1.55;
+  margin: 12px auto 4px;
+  max-width: 500px;
+}
+.hero-panel h2 { margin-top: 20px; }
+.flag { font-size: 27px; display: block; margin-bottom: 5px; }
+button.primary.big {
+  font-size: 20px;
+  padding: 16px;
+  margin-top: 4px;
+  box-shadow: 0 10px 34px rgba(0, 229, 255, .35);
+}
+
+/* ===================== Tablet mode ===================== */
+body.device-tablet #guessWrap {
+  width: 460px;
+  height: 340px;
+}
+body.device-tablet #guessWrap:hover {
+  width: min(780px, calc(100vw - 32px));
+  height: min(570px, calc(100vh - 150px));
+}
+body.device-tablet .brand { font-size: 24px; }
+body.device-tablet .pill { font-size: 16px; padding: 10px 17px; }
+body.device-tablet #guessBtn { height: 52px; font-size: 18px; }
+body.device-tablet #mapHint { font-size: 13px; }
+body.device-tablet .panel { max-width: 700px; padding: 32px 36px; }
+body.device-tablet .panel .lead { font-size: 17px; }
+body.device-tablet .lang-grid button { font-size: 17px; }
+body.device-tablet button.primary { font-size: 18px; }
+
+/* ===================== TV mode (large, hover-free) ===================== */
+body.device-tv .brand { font-size: 32px; }
+body.device-tv .pill { font-size: 22px; padding: 14px 24px; }
+body.device-tv #guessWrap {
+  width: 580px;
+  height: 430px;
+  border-width: 2px;
+  border-radius: 18px;
+}
+body.device-tv #guessWrap:hover { width: 580px; height: 430px; }
+body.device-tv #guessBtn { height: 66px; font-size: 24px; }
+body.device-tv #mapHint { font-size: 16px; }
+body.device-tv .panel { max-width: 900px; font-size: 21px; padding: 42px 50px; }
+body.device-tv .panel h1 { font-size: 40px; }
+body.device-tv .panel h2 { font-size: 30px; }
+body.device-tv .panel .lead { font-size: 22px; }
+body.device-tv .panel p { font-size: 21px; }
+body.device-tv .panel .fine { font-size: 17px; }
+body.device-tv .lang-grid button { font-size: 24px; padding: 18px 10px; }
+body.device-tv .flag { font-size: 34px; }
+body.device-tv .device-grid button { font-size: 25px; padding: 42px 12px; }
+body.device-tv button.primary { font-size: 26px; padding: 18px; }
+body.device-tv .btn-ghost { font-size: 20px; padding: 16px; }
+body.device-tv #tokenInput { font-size: 22px; padding: 16px 18px; }
+body.device-tv .policy-text { font-size: 20px; max-height: 48vh; }
+body.device-tv #resultText { font-size: 27px; }
+body.device-tv #nextBtn { font-size: 22px; padding: 15px 32px; }
+body.device-tv #finalScore { font-size: 52px; }
+body.device-tv #finalTable table { font-size: 20px; }
+body.device-tv #loading { font-size: 24px; }
+body.device-tv #toast { font-size: 20px; }
+body.device-tv #regionSelect { font-size: 22px; padding: 15px 16px; }
