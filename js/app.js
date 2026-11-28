@@ -5,15 +5,360 @@ const ROUNDS_TOTAL = 5;
 const MAX_ROUND_SCORE = 5000;
 const SCORE_KM_SCALE = 14916;
 
-const REGION_NAMES = {
-  world: 'Весь мир',
-  europe: 'Европа',
-  asia: 'Азия',
-  americas: 'Америки',
-  africa: 'Африка',
-  oceania: 'Океания',
+const LS = {
+  token: 'ew_token',
+  lang: 'ew_lang',
+  device: 'ew_device',
+  onboarded: 'ew_onboarded',
 };
 
+const LANGS = [
+  { code: 'en', name: 'English' },
+  { code: 'ru', name: 'Русский' },
+  { code: 'uk', name: 'Українська' },
+  { code: 'de', name: 'Deutsch' },
+  { code: 'es', name: 'Español' },
+  { code: 'fr', name: 'Français' },
+];
+
+const I18N = {
+  en: {
+    chooseLang: 'Choose language',
+    next: 'Next',
+    privacyTitle: 'Privacy policy',
+    privacyBody: '<p>Explorer World needs no registration and has no accounts.</p><ul><li>We do not collect or store personal data: no analytics, no cookies, no trackers.</li><li>The Mapillary token you paste is saved only in your browser on your device.</li><li>To show panoramas and maps, the app requests third-party services: Mapillary (panoramas), CARTO / OpenStreetMap (map tiles), GitHub Pages (hosting). They only see standard technical data such as your IP address.</li><li>Game results are not sent anywhere — everything is computed locally.</li></ul>',
+    chooseDevice: 'Choose your device',
+    deviceHint: 'We will tune the interface to fit your screen.',
+    phone: '📱 Phone',
+    desktop: '🖥️ Computer',
+    tokenLead: 'You are dropped at a random spot on Earth with a 360° panorama and have to guess where you are on the globe.',
+    mapillaryLead: 'Panoramas come from the open service <b>Mapillary</b> (free). You only need a free token — it takes a minute:',
+    step1: 'Register on mapillary.com',
+    linkRegister: 'Sign up',
+    step2: 'Open <b>For developers</b> and create a token',
+    linkDevelopers: 'Developer dashboard',
+    step3: 'Paste the token here — it stays only in your browser',
+    tokenTrouble: 'Doesn\'t work?',
+    linkHelp: 'Step-by-step help on the Mapillary forum',
+    tokenPlaceholder: 'Mapillary access token (MLY|…)',
+    tokenBtn: 'Start playing',
+    tokenCheck: 'Checking the token…',
+    tokenBad: 'Token rejected. Double-check it and try again.',
+    tokenBadSaved: 'The saved token no longer works. Paste a new one.',
+    tokenFine: 'Everything runs locally in your browser. The token is stored only on your device.',
+    gameLead: '5 rounds, up to 25 000 points. Look around the panorama, find clues — signs, cars, nature — and drop a marker on the map. The closer you are, the more points you get.',
+    controls: '<b>Hold the mouse</b> to look around, <b>scroll</b> to zoom, <b>arrows on the road</b> to walk.',
+    region: 'Region',
+    world: 'World',
+    europe: 'Europe',
+    asia: 'Asia',
+    americas: 'Americas',
+    africa: 'Africa',
+    oceania: 'Oceania',
+    start: 'Start game',
+    changeToken: '🔑 Change token',
+    restart: 'Restart',
+    guess: 'Guess',
+    mapHint: 'Click the map to drop a marker',
+    round: 'Round {n}/{t}',
+    points: '{s} pts',
+    result: 'Round {n}/{t}: <span class="dist">{d}</span> to the target — <span class="pts">+{p}</span> pts',
+    nextRound: 'Next round →',
+    toResults: 'Results →',
+    loadingLoc: 'Finding a location…',
+    loadingPano: 'Opening the panorama…',
+    failLoad: 'Could not load a location. Check your connection and try again.',
+    tblRound: 'Round',
+    tblMiss: 'Miss',
+    tblPts: 'Points',
+    ft1: '🏆 GeoGuessr pro level!',
+    ft2: '🧭 Great job!',
+    ft3: '🗺️ Not bad — a true explorer!',
+    ft4: '🌍 Room to grow!',
+    ft5: '🧳 At least you hit the right continent… almost',
+    again: 'Play again',
+  },
+  ru: {
+    chooseLang: 'Выберите язык',
+    next: 'Далее',
+    privacyTitle: 'Политика конфиденциальности',
+    privacyBody: '<p>Explorer World не требует регистрации и не содержит аккаунтов.</p><ul><li>Мы не собираем и не храним персональные данные: на сайте нет аналитики, cookies и трекеров.</li><li>Токен Mapillary, который ты вставляешь, сохраняется только в твоём браузере на твоём устройстве.</li><li>Для показа панорам и карт приложение обращается к сторонним сервисам: Mapillary (панорамы), CARTO / OpenStreetMap (тайлы карты), GitHub Pages (хостинг). Они видят лишь стандартные технические данные, например IP-адрес.</li><li>Результаты игры никуда не отправляются — всё считается локально.</li></ul>',
+    chooseDevice: 'Выберите устройство',
+    deviceHint: 'Мы подстроим интерфейс под твой экран.',
+    phone: '📱 Телефон',
+    desktop: '🖥️ Компьютер',
+    tokenLead: 'Ты оказываешься в случайной точке планеты с панорамой 360° и должен угадать, где ты, поставив метку на глобусе.',
+    mapillaryLead: 'Панорамы предоставляет открытый сервис <b>Mapillary</b> (бесплатно). Нужен только бесплатный токен — это минута:',
+    step1: 'Зарегистрируйся на mapillary.com',
+    linkRegister: 'Регистрация',
+    step2: 'Открой <b>For developers</b> и создай токен',
+    linkDevelopers: 'Кабинет разработчика',
+    step3: 'Вставь токен сюда — он останется только в твоём браузере',
+    tokenTrouble: 'Не получается?',
+    linkHelp: 'Пошаговая помощь на форуме Mapillary',
+    tokenPlaceholder: 'Токен Mapillary (MLY|…)',
+    tokenBtn: 'Начать играть',
+    tokenCheck: 'Проверяем токен…',
+    tokenBad: 'Токен не подошёл. Проверь его и попробуй снова.',
+    tokenBadSaved: 'Сохранённый токен больше не работает. Вставь новый.',
+    tokenFine: 'Всё считается локально в твоём браузере. Токен хранится только на твоём устройстве.',
+    gameLead: '5 раундов, до 25 000 очков. Осмотрись на панораме, найди подсказки — вывески, машины, природу — и поставь метку на карте. Чем ближе, тем больше очков.',
+    controls: '<b>Зажми мышь</b> — осмотреться, <b>колесо</b> — приблизить, <b>стрелки на дороге</b> — идти дальше.',
+    region: 'Регион',
+    world: 'Весь мир',
+    europe: 'Европа',
+    asia: 'Азия',
+    americas: 'Америки',
+    africa: 'Африка',
+    oceania: 'Океания',
+    start: 'Начать игру',
+    changeToken: '🔑 Сменить токен',
+    restart: 'Заново',
+    guess: 'Угадать',
+    mapHint: 'Клик по карте — поставить метку',
+    round: 'Раунд {n}/{t}',
+    points: '{s} очков',
+    result: 'Раунд {n}/{t}: <span class="dist">{d}</span> до точки — <span class="pts">+{p}</span> очков',
+    nextRound: 'Следующий раунд →',
+    toResults: 'Итоги игры →',
+    loadingLoc: 'Загружаем локацию…',
+    loadingPano: 'Открываем панораму…',
+    failLoad: 'Не удалось загрузить локацию. Проверь интернет и попробуй ещё раз.',
+    tblRound: 'Раунд',
+    tblMiss: 'Ошибка',
+    tblPts: 'Очки',
+    ft1: '🏆 Уровень GeoGuessr-профи!',
+    ft2: '🧭 Отличный результат!',
+    ft3: '🗺️ Неплохо, ты настоящий исследователь!',
+    ft4: '🌍 Есть куда расти!',
+    ft5: '🧳 Ну ты хотя бы попал на нужный континент… почти',
+    again: 'Играть снова',
+  },
+  uk: {
+    chooseLang: 'Оберіть мову',
+    next: 'Далі',
+    privacyTitle: 'Політика конфіденційності',
+    privacyBody: '<p>Explorer World не потребує реєстрації та не містить акаунтів.</p><ul><li>Ми не збираємо і не зберігаємо персональні дані: на сайті немає аналітики, cookies і трекерів.</li><li>Токен Mapillary, який ти вставляєш, зберігається лише у твоєму браузері на твоєму пристрої.</li><li>Для показу панорам і карт застосунок звертається до сторонніх сервісів: Mapillary (панорами), CARTO / OpenStreetMap (тайли карти), GitHub Pages (хостинг). Вони бачать лише стандартні технічні дані, наприклад IP-адресу.</li><li>Результати гри нікуди не надсилаються — усе рахується локально.</li></ul>',
+    chooseDevice: 'Оберіть пристрій',
+    deviceHint: 'Ми підлаштуємо інтерфейс під твій екран.',
+    phone: '📱 Телефон',
+    desktop: '🖥️ Комп\'ютер',
+    tokenLead: 'Ти опиняєшся у випадковій точці планети з панорамою 360° і маєш вгадати, де ти, поставивши позначку на глобусі.',
+    mapillaryLead: 'Панорами надає відкритий сервіс <b>Mapillary</b> (безкоштовно). Потрібен лише безкоштовний токен — це хвилина:',
+    step1: 'Зареєструйся на mapillary.com',
+    linkRegister: 'Реєстрація',
+    step2: 'Відкрий <b>For developers</b> і створи токен',
+    linkDevelopers: 'Кабінет розробника',
+    step3: 'Встав токен сюди — він залишиться лише у твоєму браузері',
+    tokenTrouble: 'Не виходить?',
+    linkHelp: 'Покрокова допомога на форумі Mapillary',
+    tokenPlaceholder: 'Токен Mapillary (MLY|…)',
+    tokenBtn: 'Почати грати',
+    tokenCheck: 'Перевіряємо токен…',
+    tokenBad: 'Токен не підійшов. Перевір його і спробуй ще раз.',
+    tokenBadSaved: 'Збережений токен більше не працює. Встав новий.',
+    tokenFine: 'Усе рахується локально у твоєму браузері. Токен зберігається лише на твоєму пристрої.',
+    gameLead: '5 раундів, до 25 000 очок. Озирнись на панорамі, знайди підказки — вивіски, машини, природу — і постав позначку на карті. Чим ближче, тим більше очок.',
+    controls: '<b>Затисни мишу</b> — озирнутися, <b>колесо</b> — наблизити, <b>стрілки на дорозі</b> — йти далі.',
+    region: 'Регіон',
+    world: 'Увесь світ',
+    europe: 'Європа',
+    asia: 'Азія',
+    americas: 'Америки',
+    africa: 'Африка',
+    oceania: 'Океанія',
+    start: 'Почати гру',
+    changeToken: '🔑 Змінити токен',
+    restart: 'Заново',
+    guess: 'Вгадати',
+    mapHint: 'Клік по карті — поставити позначку',
+    round: 'Раунд {n}/{t}',
+    points: '{s} очок',
+    result: 'Раунд {n}/{t}: <span class="dist">{d}</span> до точки — <span class="pts">+{p}</span> очок',
+    nextRound: 'Наступний раунд →',
+    toResults: 'Підсумки гри →',
+    loadingLoc: 'Шукаємо локацію…',
+    loadingPano: 'Відкриваємо панораму…',
+    failLoad: 'Не вдалося завантажити локацію. Перевір інтернет і спробуй ще раз.',
+    tblRound: 'Раунд',
+    tblMiss: 'Промах',
+    tblPts: 'Очки',
+    ft1: '🏆 Рівень GeoGuessr-профі!',
+    ft2: '🧭 Чудовий результат!',
+    ft3: '🗺️ Непогано, ти справжній дослідник!',
+    ft4: '🌍 Є куди рости!',
+    ft5: '🧳 Ну ти хоч потрапив на потрібний континент… майже',
+    again: 'Грати ще',
+  },
+  de: {
+    chooseLang: 'Sprache wählen',
+    next: 'Weiter',
+    privacyTitle: 'Datenschutzerklärung',
+    privacyBody: '<p>Explorer World braucht keine Registrierung und hat keine Konten.</p><ul><li>Wir sammeln und speichern keine persönlichen Daten: keine Analyse, keine Cookies, keine Tracker.</li><li>Der Mapillary-Token wird nur im Browser auf deinem Gerät gespeichert.</li><li>Für Panoramen und Karten fragt die App externe Dienste an: Mapillary (Panoramen), CARTO / OpenStreetMap (Kartenkacheln), GitHub Pages (Hosting). Diese sehen nur technische Standarddaten wie deine IP-Adresse.</li><li>Spielergebnisse werden nirgendwohin gesendet — alles wird lokal berechnet.</li></ul>',
+    chooseDevice: 'Wähle dein Gerät',
+    deviceHint: 'Wir passen die Oberfläche an deinen Bildschirm an.',
+    phone: '📱 Handy',
+    desktop: '🖥️ Computer',
+    tokenLead: 'Du wirst an einen zufälligen Ort der Erde mit einem 360°-Panorama versetzt und musst erraten, wo du bist.',
+    mapillaryLead: 'Die Panoramen stammen vom offenen Dienst <b>Mapillary</b> (kostenlos). Du brauchst nur einen kostenlosen Token — eine Minute:',
+    step1: 'Registriere dich auf mapillary.com',
+    linkRegister: 'Registrieren',
+    step2: 'Öffne <b>For developers</b> und erstelle einen Token',
+    linkDevelopers: 'Entwickler-Dashboard',
+    step3: 'Füge den Token hier ein — er bleibt nur in deinem Browser',
+    tokenTrouble: 'Klappt nicht?',
+    linkHelp: 'Schritt-für-Schritt-Hilfe im Mapillary-Forum',
+    tokenPlaceholder: 'Mapillary-Token (MLY|…)',
+    tokenBtn: 'Spielen',
+    tokenCheck: 'Token wird geprüft…',
+    tokenBad: 'Token abgelehnt. Überprüfe ihn und versuche es erneut.',
+    tokenBadSaved: 'Der gespeicherte Token funktioniert nicht mehr. Füge einen neuen ein.',
+    tokenFine: 'Alles läuft lokal in deinem Browser. Der Token wird nur auf deinem Gerät gespeichert.',
+    gameLead: '5 Runden, bis zu 25 000 Punkte. Sieh dich im Panorama um, finde Hinweise — Schilder, Autos, Natur — und setze eine Markierung auf der Karte. Je näher, desto mehr Punkte.',
+    controls: '<b>Maus halten</b> — umsehen, <b>Mausrad</b> — zoomen, <b>Pfeile auf der Straße</b> — weitergehen.',
+    region: 'Region',
+    world: 'Weltweit',
+    europe: 'Europa',
+    asia: 'Asien',
+    americas: 'Amerika',
+    africa: 'Afrika',
+    oceania: 'Ozeanien',
+    start: 'Spiel starten',
+    changeToken: '🔑 Token ändern',
+    restart: 'Neustart',
+    guess: 'Tippen',
+    mapHint: 'Klicke auf die Karte, um eine Markierung zu setzen',
+    round: 'Runde {n}/{t}',
+    points: '{s} Pkt.',
+    result: 'Runde {n}/{t}: <span class="dist">{d}</span> bis zum Ziel — <span class="pts">+{p}</span> Punkte',
+    nextRound: 'Nächste Runde →',
+    toResults: 'Ergebnisse →',
+    loadingLoc: 'Ort wird gesucht…',
+    loadingPano: 'Panorama wird geöffnet…',
+    failLoad: 'Ort konnte nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.',
+    tblRound: 'Runde',
+    tblMiss: 'Abweichung',
+    tblPts: 'Punkte',
+    ft1: '🏆 Profi-Niveau!',
+    ft2: '🧭 Sehr gut!',
+    ft3: '🗺️ Nicht schlecht — ein echter Entdecker!',
+    ft4: '🌍 Da geht noch mehr!',
+    ft5: '🧳 Immerhin fast den richtigen Kontinent getroffen',
+    again: 'Nochmal spielen',
+  },
+  es: {
+    chooseLang: 'Elige el idioma',
+    next: 'Siguiente',
+    privacyTitle: 'Política de privacidad',
+    privacyBody: '<p>Explorer World no requiere registro ni cuentas.</p><ul><li>No recogemos ni almacenamos datos personales: sin analítica, cookies ni rastreadores.</li><li>El token de Mapillary que pegas se guarda solo en tu navegador, en tu dispositivo.</li><li>Para mostrar panorámicas y mapas, la app consulta a servicios externos: Mapillary (panorámicas), CARTO / OpenStreetMap (teselas del mapa), GitHub Pages (alojamiento). Solo ven datos técnicos estándar, como tu dirección IP.</li><li>Los resultados del juego no se envían a ninguna parte: todo se calcula localmente.</li></ul>',
+    chooseDevice: 'Elige tu dispositivo',
+    deviceHint: 'Adaptaremos la interfaz a tu pantalla.',
+    phone: '📱 Teléfono',
+    desktop: '🖥️ Ordenador',
+    tokenLead: 'Te dejamos en un punto aleatorio del planeta con una panorámica de 360° y tienes que adivinar dónde estás en el globo.',
+    mapillaryLead: 'Las panorámicas las ofrece el servicio abierto <b>Mapillary</b> (gratis). Solo necesitas un token gratuito — un minuto:',
+    step1: 'Regístrate en mapillary.com',
+    linkRegister: 'Registro',
+    step2: 'Abre <b>For developers</b> y crea un token',
+    linkDevelopers: 'Panel de desarrollador',
+    step3: 'Pega el token aquí — se queda solo en tu navegador',
+    tokenTrouble: '¿No funciona?',
+    linkHelp: 'Ayuda paso a paso en el foro de Mapillary',
+    tokenPlaceholder: 'Token de Mapillary (MLY|…)',
+    tokenBtn: 'Jugar',
+    tokenCheck: 'Comprobando el token…',
+    tokenBad: 'Token rechazado. Revísalo e inténtalo de nuevo.',
+    tokenBadSaved: 'El token guardado ya no funciona. Pega uno nuevo.',
+    tokenFine: 'Todo funciona localmente en tu navegador. El token se guarda solo en tu dispositivo.',
+    gameLead: '5 rondas, hasta 25 000 puntos. Mira la panorámica, busca pistas — carteles, coches, naturaleza — y pon una marca en el mapa. Cuanto más cerca, más puntos.',
+    controls: '<b>Mantén el ratón</b> para mirar, <b>rueda</b> para acercar, <b>flechas en la carretera</b> para avanzar.',
+    region: 'Región',
+    world: 'Todo el mundo',
+    europe: 'Europa',
+    asia: 'Asia',
+    americas: 'América',
+    africa: 'África',
+    oceania: 'Oceanía',
+    start: 'Empezar',
+    changeToken: '🔑 Cambiar token',
+    restart: 'Reiniciar',
+    guess: 'Adivinar',
+    mapHint: 'Haz clic en el mapa para poner la marca',
+    round: 'Ronda {n}/{t}',
+    points: '{s} pts',
+    result: 'Ronda {n}/{t}: <span class="dist">{d}</span> hasta el objetivo — <span class="pts">+{p}</span> pts',
+    nextRound: 'Siguiente ronda →',
+    toResults: 'Resultados →',
+    loadingLoc: 'Buscando ubicación…',
+    loadingPano: 'Abriendo la panorámica…',
+    failLoad: 'No se pudo cargar la ubicación. Comprueba tu conexión y prueba otra vez.',
+    tblRound: 'Ronda',
+    tblMiss: 'Error',
+    tblPts: 'Puntos',
+    ft1: '🏆 ¡Nivel profesional!',
+    ft2: '🧭 ¡Muy bien!',
+    ft3: '🗺️ ¡Nada mal, todo un explorador!',
+    ft4: '🌍 ¡Se puede mejorar!',
+    ft5: '🧳 Al menos casi acertaste el continente…',
+    again: 'Jugar otra vez',
+  },
+  fr: {
+    chooseLang: 'Choisis la langue',
+    next: 'Suivant',
+    privacyTitle: 'Politique de confidentialité',
+    privacyBody: '<p>Explorer World ne demande aucune inscription et n\'a pas de comptes.</p><ul><li>Nous ne collectons ni ne stockons de données personnelles : pas d\'analytique, pas de cookies, pas de traceurs.</li><li>Le jeton Mapillary que tu colles n\'est enregistré que dans ton navigateur, sur ton appareil.</li><li>Pour afficher les panoramas et les cartes, l\'application interroge des services tiers : Mapillary (panoramas), CARTO / OpenStreetMap (tuiles de carte), GitHub Pages (hébergement). Ils ne voient que des données techniques standard, comme ton adresse IP.</li><li>Les résultats du jeu ne sont envoyés nulle part — tout est calculé localement.</li></ul>',
+    chooseDevice: 'Choisis ton appareil',
+    deviceHint: 'Nous adaptons l\'interface à ton écran.',
+    phone: '📱 Téléphone',
+    desktop: '🖥️ Ordinateur',
+    tokenLead: 'Tu es déposé à un endroit aléatoire de la planète avec une panorama à 360° et tu dois deviner où tu es sur le globe.',
+    mapillaryLead: 'Les panoramas viennent du service ouvert <b>Mapillary</b> (gratuit). Il te faut juste un jeton gratuit — une minute :',
+    step1: 'Inscris-toi sur mapillary.com',
+    linkRegister: 'Inscription',
+    step2: 'Ouvre <b>For developers</b> et crée un jeton',
+    linkDevelopers: 'Espace développeur',
+    step3: 'Colle le jeton ici — il reste dans ton navigateur',
+    tokenTrouble: 'Ça ne marche pas ?',
+    linkHelp: 'Aide pas à pas sur le forum Mapillary',
+    tokenPlaceholder: 'Jeton Mapillary (MLY|…)',
+    tokenBtn: 'Jouer',
+    tokenCheck: 'Vérification du jeton…',
+    tokenBad: 'Jeton refusé. Vérifie-le et réessaie.',
+    tokenBadSaved: 'Le jeton enregistré ne fonctionne plus. Colle-en un nouveau.',
+    tokenFine: 'Tout est calculé localement dans ton navigateur. Le jeton n\'est stocké que sur ton appareil.',
+    gameLead: '5 manches, jusqu\'à 25 000 points. Regarde le panorama, cherche des indices — enseignes, voitures, nature — et place un marqueur sur la carte. Plus tu es proche, plus tu gagnes de points.',
+    controls: '<b>Maintiens la souris</b> pour regarder, <b>molette</b> pour zoomer, <b>flèches sur la route</b> pour avancer.',
+    region: 'Région',
+    world: 'Monde entier',
+    europe: 'Europe',
+    asia: 'Asie',
+    americas: 'Amériques',
+    africa: 'Afrique',
+    oceania: 'Océanie',
+    start: 'Commencer',
+    changeToken: '🔑 Changer de jeton',
+    restart: 'Recommencer',
+    guess: 'Deviner',
+    mapHint: 'Clique sur la carte pour placer le marqueur',
+    round: 'Manche {n}/{t}',
+    points: '{s} pts',
+    result: 'Manche {n}/{t} : <span class="dist">{d}</span> de la cible — <span class="pts">+{p}</span> pts',
+    nextRound: 'Manche suivante →',
+    toResults: 'Résultats →',
+    loadingLoc: 'Recherche d\'un lieu…',
+    loadingPano: 'Ouverture du panorama…',
+    failLoad: 'Impossible de charger un lieu. Vérifie ta connexion et réessaie.',
+    tblRound: 'Manche',
+    tblMiss: 'Écart',
+    tblPts: 'Points',
+    ft1: '🏆 Niveau pro !',
+    ft2: '🧭 Excellent !',
+    ft3: '🗺️ Pas mal — un vrai explorateur !',
+    ft4: '🌍 On peut encore progresser !',
+    ft5: '🧳 Au moins tu as visé le bon continent… presque',
+    again: 'Rejouer',
+  },
+};
 const CITIES = [
   { n: 'Лондон', la: 51.51, lo: -0.13, r: 'europe' },
   { n: 'Париж', la: 48.85, lo: 2.35, r: 'europe' },
@@ -202,19 +547,108 @@ const CITIES = [
 const $ = (id) => document.getElementById(id);
 
 const state = {
-  token: localStorage.getItem('ew_token') || '',
+  token: localStorage.getItem(LS.token) || '',
+  lang: localStorage.getItem(LS.lang) || 'en',
+  device: localStorage.getItem(LS.device) || '',
   region: 'world',
   round: 0,
   total: 0,
   results: [],
   current: null,
   viewer: null,
-  phase: 'token',
+  phase: 'onboard',
 };
 
 let map = null;
 let guessMarker = null;
 let actualMarker = null;
+
+function t(key) {
+  const dict = I18N[state.lang] || I18N.en;
+  return dict[key] !== undefined ? dict[key] : I18N.en[key];
+}
+
+function fmt(key, vars) {
+  return t(key).replace(/\{(\w+)\}/g, (_, k) => vars[k]);
+}
+
+function localeTag() {
+  return state.lang === 'ru' || state.lang === 'uk' ? 'ru-RU' : 'en-US';
+}
+
+function fmtDist(km) {
+  if (km < 1) return `${Math.round(km * 1000)} m`;
+  if (km < 10) return `${km.toFixed(2)} km`;
+  if (km < 100) return `${km.toFixed(1)} km`;
+  return `${Math.round(km).toLocaleString(localeTag())} km`;
+}
+
+function applyI18n() {
+  document.documentElement.lang = state.lang;
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    el.textContent = t(el.dataset.i18n);
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+    el.innerHTML = t(el.dataset.i18nHtml);
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+    el.placeholder = t(el.dataset.i18nPlaceholder);
+  });
+}
+
+function hideAllOverlays() {
+  ['langOverlay', 'policyOverlay', 'deviceOverlay', 'tokenOverlay', 'startOverlay', 'finalOverlay', 'loading']
+    .forEach((id) => $(id).classList.add('hidden'));
+}
+
+function setDeviceClass() {
+  document.body.classList.toggle('device-mobile', state.device === 'phone');
+  document.body.classList.toggle('device-desktop', state.device === 'desktop');
+  if (map) setTimeout(() => map.resize(), 150);
+}
+
+function buildLangGrid() {
+  const grid = $('langGrid');
+  grid.innerHTML = '';
+  LANGS.forEach((l) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = l.name;
+    btn.dataset.code = l.code;
+    if (l.code === state.lang) btn.classList.add('sel');
+    btn.addEventListener('click', () => {
+      state.lang = l.code;
+      grid.querySelectorAll('button').forEach((b) => b.classList.toggle('sel', b.dataset.code === l.code));
+    });
+    grid.appendChild(btn);
+  });
+}
+
+function onboardingDone() {
+  localStorage.setItem(LS.onboarded, '1');
+  localStorage.setItem(LS.lang, state.lang);
+  localStorage.setItem(LS.device, state.device);
+  hideAllOverlays();
+  if (state.phase === 'playing' || state.phase === 'result') return;
+  if (state.phase === 'final') {
+    $('finalOverlay').classList.remove('hidden');
+    return;
+  }
+  if (state.token) {
+    state.phase = 'start';
+    $('startOverlay').classList.remove('hidden');
+  } else {
+    state.phase = 'onboard';
+    $('tokenOverlay').classList.remove('hidden');
+  }
+}
+
+function startOnboarding() {
+  buildLangGrid();
+  applyI18n();
+  hideAllOverlays();
+  $('langOverlay').classList.remove('hidden');
+}
 
 function haversineKm(lat1, lon1, lat2, lon2) {
   const R = 6371;
@@ -224,13 +658,6 @@ function haversineKm(lat1, lon1, lat2, lon2) {
   const a = Math.sin(dLat / 2) ** 2 +
     Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
   return 2 * R * Math.asin(Math.sqrt(a));
-}
-
-function fmtDist(km) {
-  if (km < 1) return `${Math.round(km * 1000)} м`;
-  if (km < 10) return `${km.toFixed(2)} км`;
-  if (km < 100) return `${km.toFixed(1)} км`;
-  return `${Math.round(km).toLocaleString('ru-RU')} км`;
 }
 
 function pickCity(region) {
@@ -256,7 +683,7 @@ async function fetchImages(minLat, minLon, maxLat, maxLon, panoOnly) {
   if (panoOnly) params.set('is_pano', 'true');
   const res = await fetch(`${MAPILLARY_API}/images?${params}`);
   if (res.status === 401) {
-    localStorage.removeItem('ew_token');
+    localStorage.removeItem(LS.token);
     throw new Error('bad-token');
   }
   if (!res.ok) throw new Error(`Mapillary API: ${res.status}`);
@@ -312,7 +739,7 @@ function initMap() {
             'https://c.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}.png',
           ],
           tileSize: 256,
-          attribution: '© OpenStreetMap contributors © CARTO · Панорамы © Mapillary',
+          attribution: '© OpenStreetMap contributors © CARTO · Panoramas © Mapillary',
         },
       },
       layers: [
@@ -371,9 +798,9 @@ function clearGuess() {
 }
 
 function updateHud() {
-  $('roundPill').textContent = `Раунд ${Math.min(state.round + 1, ROUNDS_TOTAL)}/${ROUNDS_TOTAL}`;
-  $('scorePill').textContent = `${state.total.toLocaleString('ru-RU')} очков`;
-  $('regionPill').textContent = REGION_NAMES[state.region];
+  $('roundPill').textContent = fmt('round', { n: Math.min(state.round + 1, ROUNDS_TOTAL), t: ROUNDS_TOTAL });
+  $('scorePill').textContent = fmt('points', { s: state.total.toLocaleString(localeTag()) });
+  $('regionPill').textContent = t(state.region);
 }
 
 async function startRound(retries = 0) {
@@ -381,11 +808,11 @@ async function startRound(retries = 0) {
   clearGuess();
   updateHud();
   $('loading').classList.remove('hidden');
-  $('loadingText').textContent = 'Загружаем локацию…';
+  $('loadingText').textContent = t('loadingLoc');
   try {
     const loc = await findLocation();
     state.current = loc;
-    $('loadingText').textContent = 'Открываем панораму…';
+    $('loadingText').textContent = t('loadingPano');
     await ensureViewer(loc.id);
     $('loading').classList.add('hidden');
     state.phase = 'playing';
@@ -393,8 +820,8 @@ async function startRound(retries = 0) {
     if (err.message === 'bad-token') {
       $('loading').classList.add('hidden');
       state.viewer = null;
-      state.phase = 'token';
-      $('tokenError').textContent = 'Токен недействителен. Вставь новый.';
+      state.phase = 'onboard';
+      $('tokenError').textContent = t('tokenBadSaved');
       $('tokenOverlay').classList.remove('hidden');
       return;
     }
@@ -403,7 +830,7 @@ async function startRound(retries = 0) {
       setTimeout(() => startRound(retries + 1), 1200);
     } else {
       $('loading').classList.add('hidden');
-      showToast('Не удалось загрузить локацию. Проверь интернет и попробуй ещё раз.');
+      showToast(t('failLoad'));
       state.phase = 'start';
       $('startOverlay').classList.remove('hidden');
     }
@@ -439,10 +866,13 @@ function doGuess() {
   map.fitBounds([[west, south], [east, north]], { padding: 70, maxZoom: 9, duration: 900 });
 
   const last = state.round === ROUNDS_TOTAL - 1;
-  $('resultText').innerHTML =
-    `Раунд ${state.round + 1}/${ROUNDS_TOTAL}: <span class="dist">${fmtDist(d)}</span> до точки — ` +
-    `<span class="pts">+${pts.toLocaleString('ru-RU')}</span> очков`;
-  $('nextBtn').textContent = last ? 'Итоги игры →' : 'Следующий раунд →';
+  $('resultText').innerHTML = fmt('result', {
+    n: state.round + 1,
+    t: ROUNDS_TOTAL,
+    d: fmtDist(d),
+    p: pts.toLocaleString(localeTag()),
+  });
+  $('nextBtn').textContent = last ? t('toResults') : t('nextRound');
   $('resultBanner').classList.remove('hidden');
 }
 
@@ -460,21 +890,22 @@ function showFinal() {
   state.phase = 'final';
   $('guessWrap').classList.add('hidden');
 
-  const t = $('finalTable');
-  t.innerHTML = '<table><tr><th>№</th><th>Ошибка</th><th>Очки</th></tr>' +
+  const wrap = $('finalTable');
+  wrap.innerHTML = '<table><tr>' +
+    `<th>${t('tblRound')}</th><th>${t('tblMiss')}</th><th>${t('tblPts')}</th></tr>` +
     state.results.map((r, i) =>
-      `<tr><td>${i + 1}</td><td>${fmtDist(r.d)}</td><td class="pts">${r.pts.toLocaleString('ru-RU')}</td></tr>`
+      `<tr><td>${i + 1}</td><td>${fmtDist(r.d)}</td><td class="pts">${r.pts.toLocaleString(localeTag())}</td></tr>`
     ).join('') + '</table>';
 
-  $('finalScore').textContent = `${state.total.toLocaleString('ru-RU')} / ${(ROUNDS_TOTAL * MAX_ROUND_SCORE).toLocaleString('ru-RU')}`;
+  $('finalScore').textContent = `${state.total.toLocaleString(localeTag())} / ${(ROUNDS_TOTAL * MAX_ROUND_SCORE).toLocaleString(localeTag())}`;
 
   const pct = state.total / (ROUNDS_TOTAL * MAX_ROUND_SCORE);
   let title;
-  if (pct >= 0.8) title = '🏆 Уровень GeoGuessr-профи!';
-  else if (pct >= 0.6) title = '🧭 Отличный результат!';
-  else if (pct >= 0.4) title = '🗺️ Неплохо, ты настоящий исследователь!';
-  else if (pct >= 0.2) title = '🌍 Есть куда расти!';
-  else title = '🧳 Ну ты хотя бы попал на нужный континент… почти';
+  if (pct >= 0.8) title = t('ft1');
+  else if (pct >= 0.6) title = t('ft2');
+  else if (pct >= 0.4) title = t('ft3');
+  else if (pct >= 0.2) title = t('ft4');
+  else title = t('ft5');
   $('finalTitle').textContent = title;
 
   $('finalOverlay').classList.remove('hidden');
@@ -507,25 +938,51 @@ async function validateToken(token) {
 }
 
 function wireEvents() {
+  $('langNext').addEventListener('click', () => {
+    localStorage.setItem(LS.lang, state.lang);
+    applyI18n();
+    $('langOverlay').classList.add('hidden');
+    $('policyText').innerHTML = t('privacyBody');
+    $('policyOverlay').classList.remove('hidden');
+  });
+
+  $('policyNext').addEventListener('click', () => {
+    $('policyOverlay').classList.add('hidden');
+    $('deviceOverlay').classList.remove('hidden');
+  });
+
+  $('devicePhone').addEventListener('click', () => {
+    state.device = 'phone';
+    setDeviceClass();
+    onboardingDone();
+  });
+
+  $('deviceDesktop').addEventListener('click', () => {
+    state.device = 'desktop';
+    setDeviceClass();
+    onboardingDone();
+  });
+
   $('tokenBtn').addEventListener('click', async () => {
     const token = $('tokenInput').value.trim();
     const errEl = $('tokenError');
     if (!token) {
-      errEl.textContent = 'Вставь токен, полученный на mapillary.com';
+      errEl.textContent = t('tokenPlaceholder');
       return;
     }
     $('tokenBtn').disabled = true;
-    errEl.textContent = 'Проверяем токен…';
+    errEl.textContent = t('tokenCheck');
     try {
       const ok = await validateToken(token);
       if (!ok) throw new Error();
       state.token = token;
-      localStorage.setItem('ew_token', token);
+      localStorage.setItem(LS.token, token);
       errEl.textContent = '';
       $('tokenOverlay').classList.add('hidden');
+      state.phase = 'start';
       $('startOverlay').classList.remove('hidden');
     } catch {
-      errEl.textContent = 'Токен не подошёл. Проверь его и попробуй снова.';
+      errEl.textContent = t('tokenBad');
     } finally {
       $('tokenBtn').disabled = false;
     }
@@ -539,6 +996,15 @@ function wireEvents() {
     startRound();
   });
 
+  $('changeTokenBtn').addEventListener('click', () => {
+    $('startOverlay').classList.add('hidden');
+    $('tokenInput').value = '';
+    $('tokenError').textContent = '';
+    $('tokenOverlay').classList.remove('hidden');
+  });
+
+  $('settingsBtn').addEventListener('click', startOnboarding);
+
   $('guessBtn').addEventListener('click', doGuess);
   $('nextBtn').addEventListener('click', nextRound);
   $('againBtn').addEventListener('click', resetToStart);
@@ -548,20 +1014,32 @@ function wireEvents() {
 async function init() {
   initMap();
   wireEvents();
+
+  const onboarded = localStorage.getItem(LS.onboarded) === '1' && !!state.device;
+  if (!onboarded) {
+    startOnboarding();
+    return;
+  }
+
+  setDeviceClass();
+  applyI18n();
+
   if (state.token) {
     try {
       const ok = await validateToken(state.token);
       if (ok) {
-        $('tokenOverlay').classList.add('hidden');
+        state.phase = 'start';
         $('startOverlay').classList.remove('hidden');
         return;
       }
     } catch {
-      localStorage.removeItem('ew_token');
+      localStorage.removeItem(LS.token);
     }
-    $('tokenError').textContent = 'Сохранённый токен больше не работает. Вставь новый.';
+    state.token = '';
+    $('tokenError').textContent = t('tokenBadSaved');
   }
-  state.phase = 'token';
+  state.phase = 'onboard';
+  $('tokenOverlay').classList.remove('hidden');
 }
 
 init();
