@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Explorer World</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>"/>
+<link href="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.css" rel="stylesheet"/>
+<link href="https://unpkg.com/mapillary-js@4/dist/mapillary.css" rel="stylesheet"/>
+<script src="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/mapillary-js@4/dist/mapillary.js"></script>
+<link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<div id="pano"></div>
+
+<div id="hud" class="hidden">
+  <div class="brand">🌍 Explorer World</div>
+  <div class="pills">
+    <div class="pill" id="roundPill">Раунд 1/5</div>
+    <div class="pill" id="scorePill">0 очков</div>
+    <div class="pill" id="regionPill">Весь мир</div>
+    <button class="pill btn" id="quitBtn">Заново</button>
+  </div>
+</div>
+
+<div id="guessWrap" class="hidden">
+  <div id="guessMap"></div>
+  <div id="mapHint">Клик по карте — поставить метку</div>
+  <button id="guessBtn" disabled>Угадать</button>
+</div>
+
+<div id="resultBanner" class="hidden">
+  <div id="resultText"></div>
+  <button id="nextBtn">Следующий раунд →</button>
+</div>
+
+<div id="loading" class="overlay hidden">
+  <div class="spinner"></div>
+  <div id="loadingText">Загружаем локацию…</div>
+</div>
+
+<div id="tokenOverlay" class="overlay">
+  <div class="panel">
+    <h1>🌍 Explorer World</h1>
+    <p class="lead">Бесплатный гео-квест по всей планете: ты оказываешься в случайной точке мира
+    с панорамой 360° и должен угадать, где ты, поставив метку на глобусе.</p>
+    <p>Панорамы предоставляет открытый сервис <b>Mapillary</b> (это бесплатно).
+    Нужен только бесплатный токен — получить его можно за минуту:</p>
+    <ol>
+      <li>Зарегистрируйся на <a href="https://www.mapillary.com/app/register" target="_blank" rel="noopener">mapillary.com</a></li>
+      <li>Зайди в <a href="https://www.mapillary.com/dashboard/developers" target="_blank" rel="noopener">For developers</a> и создай токен</li>
+      <li>Скопируй токен сюда (он сохранится в браузере)</li>
+    </ol>
+    <input id="tokenInput" type="password" placeholder="Mapillary access token (MLY|…)" autocomplete="off"/>
+    <button id="tokenBtn" class="primary">Начать игру</button>
+    <div id="tokenError"></div>
+    <p class="fine">Всё считается локально в твоём браузере. Мы не храним токен нигде, кроме твоего устройства.</p>
+  </div>
+</div>
+
+<div id="startOverlay" class="overlay hidden">
+  <div class="panel">
+    <h1>🌍 Explorer World</h1>
+    <p class="lead">5 раундов, максимум 25 000 очков. Осмотрись на панораме, найди подсказки —
+    вывески, машины, природу — и поставь метку на карте. Чем ближе, тем больше очков.</p>
+    <p>Управление: <b>зажми мышь</b> — осмотреться, <b>колесо</b> — приблизить,
+    <b>стрелки на дороге</b> — идти дальше.</p>
+    <label for="regionSelect">Регион:</label>
+    <select id="regionSelect">
+      <option value="world">Весь мир</option>
+      <option value="europe">Европа</option>
+      <option value="asia">Азия</option>
+      <option value="americas">Америки</option>
+      <option value="africa">Африка</option>
+      <option value="oceania">Океания</option>
+    </select>
+    <button id="startBtn" class="primary">Начать игру</button>
+  </div>
+</div>
+
+<div id="finalOverlay" class="overlay hidden">
+  <div class="panel">
+    <h1 id="finalTitle"></h1>
+    <div id="finalScore"></div>
+    <div id="finalTable"></div>
+    <button id="againBtn" class="primary">Играть снова</button>
+  </div>
+</div>
+
+<div id="toast" class="hidden"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
