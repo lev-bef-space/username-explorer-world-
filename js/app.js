@@ -9,7 +9,7 @@ const LS = {
   token: 'ew_token',
   lang: 'ew_lang',
   device: 'ew_device',
-  onboarded: 'ew_onboarded',
+  onboarded: 'ew_onboarded_v2',
 };
 
 const LANGS = [
