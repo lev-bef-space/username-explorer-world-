@@ -77,19 +77,27 @@
 
 <div id="tokenOverlay" class="overlay hidden">
   <div class="panel">
-    <h1>🌍 Explorer World</h1>
-    <p class="lead" data-i18n="tokenLead"></p>
-    <p data-i18n-html="mapillaryLead"></p>
-    <ol>
-      <li><span data-i18n="step1"></span> — <a href="https://www.mapillary.com/app/signup" target="_blank" rel="noopener" data-i18n="linkRegister"></a></li>
-      <li><span data-i18n-html="step2"></span> — <a href="https://www.mapillary.com/dashboard/developers" target="_blank" rel="noopener" data-i18n="linkDevelopers"></a></li>
-      <li><span data-i18n="step3"></span></li>
-    </ol>
-    <p class="fine"><span data-i18n="tokenTrouble"></span> <a href="https://forum.mapillary.com/t/how-can-i-get-access-token/7167" target="_blank" rel="noopener" data-i18n="linkHelp"></a></p>
-    <input id="tokenInput" type="password" autocomplete="off" data-i18n-placeholder="tokenPlaceholder"/>
-    <button id="tokenBtn" class="primary" data-i18n="tokenBtn"></button>
-    <div id="tokenError"></div>
-    <p class="fine" data-i18n="tokenFine"></p>
+    <div class="tok-steps">
+      <span class="tok-step active" id="tokDot1">1</span><span class="tok-line"></span><span class="tok-step" id="tokDot2">2</span>
+    </div>
+    <div id="tokStep1">
+      <h2 data-i18n="tok1Title"></h2>
+      <p class="lead" data-i18n-html="tok1Text"></p>
+      <button id="tokenSignupBtn" class="primary big">🔓 <span data-i18n="tok1Btn"></span></button>
+      <p class="fine" data-i18n="tok1Hint"></p>
+      <button id="tokenLoggedBtn" class="btn-ghost" data-i18n="tok1Done"></button>
+      <p class="fine"><span data-i18n="tokenTrouble"></span> <a href="https://forum.mapillary.com/t/how-can-i-get-access-token/7167" target="_blank" rel="noopener" data-i18n="linkHelp"></a></p>
+    </div>
+    <div id="tokStep2" class="hidden">
+      <h2 data-i18n="tok2Title"></h2>
+      <p class="lead" data-i18n-html="tok2Text"></p>
+      <button id="tokenDashBtn" class="primary big">🔑 <span data-i18n="tok2Btn"></span></button>
+      <p class="fine" data-i18n="tok2Hint"></p>
+      <input id="tokenInput" type="password" autocomplete="off" data-i18n-placeholder="tokenPlaceholder"/>
+      <button id="tokenBtn" class="primary" data-i18n="tokenBtn"></button>
+      <div id="tokenError"></div>
+      <p class="fine" data-i18n="tokenFine"></p>
+    </div>
   </div>
 </div>
 

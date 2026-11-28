@@ -45,6 +45,15 @@ const I18N = {
     tokenCheck: 'Checking the token…',
     tokenBad: 'Token rejected. Double-check it and try again.',
     tokenBadSaved: 'The saved token no longer works. Paste a new one.',
+    tok1Title: "Connect in 1 minute",
+    tok1Text: "Step 1 — create a free <b>Mapillary</b> account (or log in). It hosts the street photos.",
+    tok1Btn: "Open Mapillary — Sign up / Log in",
+    tok1Hint: "The site opens in a new tab. Log in there, then come back here.",
+    tok1Done: "✓ I'm logged in — continue",
+    tok2Title: "Get your free key",
+    tok2Text: "Step 2 — open the developer dashboard, press <b>«Create token»</b> and copy the token.",
+    tok2Btn: "Open developer dashboard",
+    tok2Hint: "Paste the copied token below (it starts with MLY|).",
     tokenFine: 'Everything runs locally in your browser. The token is stored only on your device.',
     gameLead: '5 rounds, up to 25 000 points. Look around the panorama, find clues — signs, cars, nature — and drop a marker on the map. The closer you are, the more points you get.',
     controls: '<b>Hold the mouse</b> to look around, <b>scroll</b> to zoom, <b>arrows on the road</b> to walk.',
@@ -104,6 +113,15 @@ const I18N = {
     tokenCheck: 'Проверяем токен…',
     tokenBad: 'Токен не подошёл. Проверь его и попробуй снова.',
     tokenBadSaved: 'Сохранённый токен больше не работает. Вставь новый.',
+    tok1Title: "Подключение за 1 минуту",
+    tok1Text: "Шаг 1 — заведи бесплатный аккаунт <b>Mapillary</b> (или войди). Там хранятся уличные фото.",
+    tok1Btn: "Открыть Mapillary — вход / регистрация",
+    tok1Hint: "Сайт откроется в новой вкладке. Войди там — и вернись сюда.",
+    tok1Done: "✓ Я вошёл — продолжить",
+    tok2Title: "Получи бесплатный ключ",
+    tok2Text: "Шаг 2 — открой кабинет разработчика, нажми <b>«Create token»</b> и скопируй токен.",
+    tok2Btn: "Открыть кабинет разработчика",
+    tok2Hint: "Вставь скопированный токен ниже (он начинается с MLY|).",
     tokenFine: 'Всё считается локально в твоём браузере. Токен хранится только на твоём устройстве.',
     gameLead: '5 раундов, до 25 000 очков. Осмотрись на панораме, найди подсказки — вывески, машины, природу — и поставь метку на карте. Чем ближе, тем больше очков.',
     controls: '<b>Зажми мышь</b> — осмотреться, <b>колесо</b> — приблизить, <b>стрелки на дороге</b> — идти дальше.',
@@ -163,6 +181,15 @@ const I18N = {
     tokenCheck: 'Перевіряємо токен…',
     tokenBad: 'Токен не підійшов. Перевір його і спробуй ще раз.',
     tokenBadSaved: 'Збережений токен більше не працює. Встав новий.',
+    tok1Title: "Підключення за 1 хвилину",
+    tok1Text: "Крок 1 — створи безкоштовний акаунт <b>Mapillary</b> (або увійди). Там зберігаються вуличні фото.",
+    tok1Btn: "Відкрити Mapillary — вхід / реєстрація",
+    tok1Hint: "Сайт відкриється в новій вкладці. Увійди там — і повернися сюди.",
+    tok1Done: "✓ Я увійшов — продовжити",
+    tok2Title: "Отримай безкоштовний ключ",
+    tok2Text: "Крок 2 — відкрий кабінет розробника, натисни <b>«Create token»</b> і скопіюй токен.",
+    tok2Btn: "Відкрити кабінет розробника",
+    tok2Hint: "Встав скопійований токен нижче (він починається з MLY|).",
     tokenFine: 'Усе рахується локально у твоєму браузері. Токен зберігається лише на твоєму пристрої.',
     gameLead: '5 раундів, до 25 000 очок. Озирнись на панорамі, знайди підказки — вивіски, машини, природу — і постав позначку на карті. Чим ближче, тим більше очок.',
     controls: '<b>Затисни мишу</b> — озирнутися, <b>колесо</b> — наблизити, <b>стрілки на дорозі</b> — йти далі.',
@@ -222,6 +249,15 @@ const I18N = {
     tokenCheck: 'Token wird geprüft…',
     tokenBad: 'Token abgelehnt. Überprüfe ihn und versuche es erneut.',
     tokenBadSaved: 'Der gespeicherte Token funktioniert nicht mehr. Füge einen neuen ein.',
+    tok1Title: "In 1 Minute verbunden",
+    tok1Text: "Schritt 1 — lege ein kostenloses <b>Mapillary</b>-Konto an (oder melde dich an). Dort sind die Straßenfotos gespeichert.",
+    tok1Btn: "Mapillary öffnen — Anmelden / Registrieren",
+    tok1Hint: "Die Seite öffnet sich in einem neuen Tab. Melde dich dort an und komm hierher zurück.",
+    tok1Done: "✓ Ich bin angemeldet — weiter",
+    tok2Title: "Hol dir den kostenlosen Schlüssel",
+    tok2Text: "Schritt 2 — öffne das Entwickler-Dashboard, klicke <b>„Create token“</b> und kopiere den Token.",
+    tok2Btn: "Entwickler-Dashboard öffnen",
+    tok2Hint: "Füge den kopierten Token unten ein (er beginnt mit MLY|).",
     tokenFine: 'Alles läuft lokal in deinem Browser. Der Token wird nur auf deinem Gerät gespeichert.',
     gameLead: '5 Runden, bis zu 25 000 Punkte. Sieh dich im Panorama um, finde Hinweise — Schilder, Autos, Natur — und setze eine Markierung auf der Karte. Je näher, desto mehr Punkte.',
     controls: '<b>Maus halten</b> — umsehen, <b>Mausrad</b> — zoomen, <b>Pfeile auf der Straße</b> — weitergehen.',
@@ -281,6 +317,15 @@ const I18N = {
     tokenCheck: 'Comprobando el token…',
     tokenBad: 'Token rechazado. Revísalo e inténtalo de nuevo.',
     tokenBadSaved: 'El token guardado ya no funciona. Pega uno nuevo.',
+    tok1Title: "Conéctate en 1 minuto",
+    tok1Text: "Paso 1 — crea una cuenta gratuita de <b>Mapillary</b> (o inicia sesión). Allí están las fotos de calles.",
+    tok1Btn: "Abrir Mapillary — entrar / registrarse",
+    tok1Hint: "El sitio se abre en una pestaña nueva. Inicia sesión allí y vuelve aquí.",
+    tok1Done: "✓ Ya inicié sesión — continuar",
+    tok2Title: "Consigue tu clave gratuita",
+    tok2Text: "Paso 2 — abre el panel de desarrolladores, pulsa <b>«Create token»</b> y copia el token.",
+    tok2Btn: "Abrir panel de desarrolladores",
+    tok2Hint: "Pega el token copiado abajo (empieza por MLY|).",
     tokenFine: 'Todo funciona localmente en tu navegador. El token se guarda solo en tu dispositivo.',
     gameLead: '5 rondas, hasta 25 000 puntos. Mira la panorámica, busca pistas — carteles, coches, naturaleza — y pon una marca en el mapa. Cuanto más cerca, más puntos.',
     controls: '<b>Mantén el ratón</b> para mirar, <b>rueda</b> para acercar, <b>flechas en la carretera</b> para avanzar.',
@@ -340,6 +385,15 @@ const I18N = {
     tokenCheck: 'Vérification du jeton…',
     tokenBad: 'Jeton refusé. Vérifie-le et réessaie.',
     tokenBadSaved: 'Le jeton enregistré ne fonctionne plus. Colle-en un nouveau.',
+    tok1Title: "Connecte-toi en 1 minute",
+    tok1Text: "Étape 1 — crée un compte <b>Mapillary</b> gratuit (ou connecte-toi). Les photos de rues y sont stockées.",
+    tok1Btn: "Ouvrir Mapillary — connexion / inscription",
+    tok1Hint: "Le site s'ouvre dans un nouvel onglet. Connecte-toi là-bas, puis reviens ici.",
+    tok1Done: "✓ Je suis connecté — continuer",
+    tok2Title: "Récupère ta clé gratuite",
+    tok2Text: "Étape 2 — ouvre le tableau de bord développeur, clique <b>«Create token»</b> et copie le token.",
+    tok2Btn: "Ouvrir le tableau de bord",
+    tok2Hint: "Colle le token copié ci-dessous (il commence par MLY|).",
     tokenFine: 'Tout est calculé localement dans ton navigateur. Le jeton n\'est stocké que sur ton appareil.',
     gameLead: '5 manches, jusqu\'à 25 000 points. Regarde le panorama, cherche des indices — enseignes, voitures, nature — et place un marqueur sur la carte. Plus tu es proche, plus tu gagnes de points.',
     controls: '<b>Maintiens la souris</b> pour regarder, <b>molette</b> pour zoomer, <b>flèches sur la route</b> pour avancer.',
@@ -643,6 +697,19 @@ function buildLangGrid() {
   });
 }
 
+function setTokStep(n) {
+  $('tokStep1').classList.toggle('hidden', n !== 1);
+  $('tokStep2').classList.toggle('hidden', n !== 2);
+  $('tokDot1').classList.toggle('active', n === 1);
+  $('tokDot2').classList.toggle('active', n === 2);
+}
+
+function showTokenWizard(step) {
+  hideAllOverlays();
+  $('tokenOverlay').classList.remove('hidden');
+  setTokStep(step || 1);
+}
+
 function onboardingDone() {
   localStorage.setItem(LS.onboarded, '1');
   localStorage.setItem(LS.lang, state.lang);
@@ -658,7 +725,7 @@ function onboardingDone() {
     $('startOverlay').classList.remove('hidden');
   } else {
     state.phase = 'onboard';
-    $('tokenOverlay').classList.remove('hidden');
+    showTokenWizard(1);
   }
 }
 
@@ -841,7 +908,7 @@ async function startRound(retries = 0) {
       state.viewer = null;
       state.phase = 'onboard';
       $('tokenError').textContent = t('tokenBadSaved');
-      $('tokenOverlay').classList.remove('hidden');
+      showTokenWizard(2);
       return;
     }
     console.warn(err);
@@ -1019,6 +1086,16 @@ function wireEvents() {
     }
   });
 
+  $('tokenSignupBtn').addEventListener('click', () => {
+    window.open('https://www.mapillary.com/app/signup', '_blank', 'noopener');
+  });
+
+  $('tokenLoggedBtn').addEventListener('click', () => setTokStep(2));
+
+  $('tokenDashBtn').addEventListener('click', () => {
+    window.open('https://www.mapillary.com/dashboard/developers', '_blank', 'noopener');
+  });
+
   $('startBtn').addEventListener('click', () => {
     state.region = $('regionSelect').value;
     $('startOverlay').classList.add('hidden');
@@ -1031,7 +1108,7 @@ function wireEvents() {
     $('startOverlay').classList.add('hidden');
     $('tokenInput').value = '';
     $('tokenError').textContent = '';
-    $('tokenOverlay').classList.remove('hidden');
+    showTokenWizard(1);
   });
 
   $('settingsBtn').addEventListener('click', startOnboarding);
@@ -1070,7 +1147,7 @@ async function init() {
     $('tokenError').textContent = t('tokenBadSaved');
   }
   state.phase = 'onboard';
-  $('tokenOverlay').classList.remove('hidden');
+  showTokenWizard(2);
 }
 
 init();
