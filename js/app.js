@@ -9,7 +9,7 @@ const LS = {
   token: 'ew_token',
   lang: 'ew_lang',
   device: 'ew_device',
-  onboarded: 'ew_onboarded_v2',
+  onboarded: 'ew_onboarded_v3',
 };
 
 const LANGS = [
@@ -54,6 +54,7 @@ const I18N = {
     tok2Text: "Step 2 — open the developer dashboard, press <b>«Create token»</b> and copy the token.",
     tok2Btn: "Open developer dashboard",
     tok2Hint: "Paste the copied token below (it starts with MLY|).",
+    introAgain: "⚙️ Language, device & privacy settings",
     tokenFine: 'Everything runs locally in your browser. The token is stored only on your device.',
     gameLead: '5 rounds, up to 25 000 points. Look around the panorama, find clues — signs, cars, nature — and drop a marker on the map. The closer you are, the more points you get.',
     controls: '<b>Hold the mouse</b> to look around, <b>scroll</b> to zoom, <b>arrows on the road</b> to walk.',
@@ -122,6 +123,7 @@ const I18N = {
     tok2Text: "Шаг 2 — открой кабинет разработчика, нажми <b>«Create token»</b> и скопируй токен.",
     tok2Btn: "Открыть кабинет разработчика",
     tok2Hint: "Вставь скопированный токен ниже (он начинается с MLY|).",
+    introAgain: "⚙️ Язык, устройство и приватность",
     tokenFine: 'Всё считается локально в твоём браузере. Токен хранится только на твоём устройстве.',
     gameLead: '5 раундов, до 25 000 очков. Осмотрись на панораме, найди подсказки — вывески, машины, природу — и поставь метку на карте. Чем ближе, тем больше очков.',
     controls: '<b>Зажми мышь</b> — осмотреться, <b>колесо</b> — приблизить, <b>стрелки на дороге</b> — идти дальше.',
@@ -190,6 +192,7 @@ const I18N = {
     tok2Text: "Крок 2 — відкрий кабінет розробника, натисни <b>«Create token»</b> і скопіюй токен.",
     tok2Btn: "Відкрити кабінет розробника",
     tok2Hint: "Встав скопійований токен нижче (він починається з MLY|).",
+    introAgain: "⚙️ Мова, пристрій і приватність",
     tokenFine: 'Усе рахується локально у твоєму браузері. Токен зберігається лише на твоєму пристрої.',
     gameLead: '5 раундів, до 25 000 очок. Озирнись на панорамі, знайди підказки — вивіски, машини, природу — і постав позначку на карті. Чим ближче, тим більше очок.',
     controls: '<b>Затисни мишу</b> — озирнутися, <b>колесо</b> — наблизити, <b>стрілки на дорозі</b> — йти далі.',
@@ -258,6 +261,7 @@ const I18N = {
     tok2Text: "Schritt 2 — öffne das Entwickler-Dashboard, klicke <b>„Create token“</b> und kopiere den Token.",
     tok2Btn: "Entwickler-Dashboard öffnen",
     tok2Hint: "Füge den kopierten Token unten ein (er beginnt mit MLY|).",
+    introAgain: "⚙️ Sprache, Gerät & Datenschutz",
     tokenFine: 'Alles läuft lokal in deinem Browser. Der Token wird nur auf deinem Gerät gespeichert.',
     gameLead: '5 Runden, bis zu 25 000 Punkte. Sieh dich im Panorama um, finde Hinweise — Schilder, Autos, Natur — und setze eine Markierung auf der Karte. Je näher, desto mehr Punkte.',
     controls: '<b>Maus halten</b> — umsehen, <b>Mausrad</b> — zoomen, <b>Pfeile auf der Straße</b> — weitergehen.',
@@ -326,6 +330,7 @@ const I18N = {
     tok2Text: "Paso 2 — abre el panel de desarrolladores, pulsa <b>«Create token»</b> y copia el token.",
     tok2Btn: "Abrir panel de desarrolladores",
     tok2Hint: "Pega el token copiado abajo (empieza por MLY|).",
+    introAgain: "⚙️ Idioma, dispositivo y privacidad",
     tokenFine: 'Todo funciona localmente en tu navegador. El token se guarda solo en tu dispositivo.',
     gameLead: '5 rondas, hasta 25 000 puntos. Mira la panorámica, busca pistas — carteles, coches, naturaleza — y pon una marca en el mapa. Cuanto más cerca, más puntos.',
     controls: '<b>Mantén el ratón</b> para mirar, <b>rueda</b> para acercar, <b>flechas en la carretera</b> para avanzar.',
@@ -394,6 +399,7 @@ const I18N = {
     tok2Text: "Étape 2 — ouvre le tableau de bord développeur, clique <b>«Create token»</b> et copie le token.",
     tok2Btn: "Ouvrir le tableau de bord",
     tok2Hint: "Colle le token copié ci-dessous (il commence par MLY|).",
+    introAgain: "⚙️ Langue, appareil et confidentialité",
     tokenFine: 'Tout est calculé localement dans ton navigateur. Le jeton n\'est stocké que sur ton appareil.',
     gameLead: '5 manches, jusqu\'à 25 000 points. Regarde le panorama, cherche des indices — enseignes, voitures, nature — et place un marqueur sur la carte. Plus tu es proche, plus tu gagnes de points.',
     controls: '<b>Maintiens la souris</b> pour regarder, <b>molette</b> pour zoomer, <b>flèches sur la route</b> pour avancer.',
@@ -1103,6 +1109,8 @@ function wireEvents() {
     $('guessWrap').classList.remove('hidden');
     startRound();
   });
+
+  $('introAgainBtn').addEventListener('click', startOnboarding);
 
   $('changeTokenBtn').addEventListener('click', () => {
     $('startOverlay').classList.add('hidden');
