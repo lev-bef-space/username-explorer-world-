@@ -500,3 +500,122 @@ body.device-tv #regionSelect { font-size: 22px; padding: 15px 16px; }
 .tok-line { width: 70px; height: 2px; background: rgba(255, 255, 255, .2); }
 body.device-tv .tok-step { width: 46px; height: 46px; font-size: 22px; }
 body.device-tv .tok-line { width: 100px; }
+
+/* ===================== No-emoji vector UI ===================== */
+.flag {
+  font-size: 0;
+  display: block;
+  margin: 0 auto 6px;
+}
+.flag svg {
+  width: 30px;
+  height: 20px;
+  border-radius: 3px;
+  outline: 1px solid rgba(255, 255, 255, .28);
+  display: block;
+}
+.dev-ico { width: 42px; height: 42px; display: block; margin: 0 auto 10px; }
+.btn-ico { width: 22px; height: 22px; flex-shrink: 0; }
+.pill-ico { width: 16px; height: 16px; display: block; }
+.h1-ico, .brand-ico { vertical-align: -4px; margin-right: 7px; }
+.h1-ico { width: 28px; height: 28px; }
+.brand-ico { width: 19px; height: 19px; color: var(--accent); }
+button.primary.big, .btn-ghost {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+body.device-tv .dev-ico { width: 58px; height: 58px; }
+body.device-tv .flag svg { width: 40px; height: 27px; }
+
+/* ===================== Hero scene v3 ===================== */
+#langOverlay { overflow: hidden; }
+.scene-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.panel { position: relative; z-index: 1; }
+.aurora {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(75px);
+  opacity: .5;
+}
+.aurora.a1 {
+  width: 360px; height: 360px;
+  background: #00e5ff;
+  top: -130px; left: -90px;
+  animation: drift1 14s ease-in-out infinite alternate;
+}
+.aurora.a2 {
+  width: 320px; height: 320px;
+  background: #7c4dff;
+  bottom: -110px; right: -70px;
+  animation: drift2 17s ease-in-out infinite alternate;
+}
+.aurora.a3 {
+  width: 240px; height: 240px;
+  background: #ff4d9d;
+  top: 42%; left: 56%;
+  opacity: .32;
+  animation: drift1 21s ease-in-out infinite alternate-reverse;
+}
+@keyframes drift1 {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(70px, 45px) scale(1.18); }
+}
+@keyframes drift2 {
+  from { transform: translate(0, 0) scale(1.1); }
+  to { transform: translate(-80px, -35px) scale(.92); }
+}
+.stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.6px 1.6px at 22px 34px, rgba(255,255,255,.95), transparent 60%),
+    radial-gradient(1.2px 1.2px at 120px 88px, rgba(255,255,255,.75), transparent 60%),
+    radial-gradient(1.8px 1.8px at 200px 46px, rgba(180,230,255,.9), transparent 60%),
+    radial-gradient(1.1px 1.1px at 68px 150px, rgba(255,255,255,.65), transparent 60%),
+    radial-gradient(1.5px 1.5px at 170px 190px, rgba(255,220,255,.8), transparent 60%),
+    radial-gradient(1.2px 1.2px at 250px 120px, rgba(255,255,255,.7), transparent 60%),
+    radial-gradient(1.4px 1.4px at 300px 40px, rgba(200,255,255,.8), transparent 60%),
+    radial-gradient(1px 1px at 40px 220px, rgba(255,255,255,.6), transparent 60%),
+    radial-gradient(1.3px 1.3px at 280px 210px, rgba(255,255,255,.75), transparent 60%);
+  background-size: 330px 250px;
+  opacity: .8;
+  animation: twinkle 6s ease-in-out infinite alternate;
+}
+@keyframes twinkle {
+  from { opacity: .5; }
+  to { opacity: .95; }
+}
+.hero-globe {
+  width: 152px;
+  height: 152px;
+  font-size: 0;
+  margin-bottom: 14px;
+  animation: heroFloat 5s ease-in-out infinite;
+  filter: drop-shadow(0 0 32px rgba(0, 229, 255, .5));
+}
+.hero-globe .ring1,
+.hero-globe .ring2 {
+  transform-origin: center;
+  transform-box: fill-box;
+}
+.hero-globe .ring1 { animation: spinCW 26s linear infinite; }
+.hero-globe .ring2 { animation: spinCCW 18s linear infinite; }
+@keyframes spinCW { to { transform: rotate(360deg); } }
+@keyframes spinCCW { to { transform: rotate(-360deg); } }
+.hero-panel h2 { margin-top: 22px; }
+.lang-grid button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.lang-grid button .flag { margin: 0; }
+.lang-grid button .flag svg { margin: 0; }
+.arrow { margin-left: 4px; }

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Explorer World</title>
 <meta name="description" content="Free GeoGuessr-style geo quiz: random 360° panoramas, guess your location on a 3D globe."/>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>"/>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%231e7fe8'/><ellipse cx='50' cy='50' rx='22' ry='46' fill='none' stroke='white' stroke-width='7' opacity='.75'/><ellipse cx='50' cy='50' rx='46' ry='18' fill='none' stroke='white' stroke-width='7' opacity='.75'/></svg>"/>
 <link href="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.css" rel="stylesheet"/>
 <link href="https://unpkg.com/mapillary-js@4/dist/mapillary.css" rel="stylesheet"/>
 <script src="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.js"></script>
@@ -17,12 +17,12 @@
 <div id="pano"></div>
 
 <div id="hud" class="hidden">
-  <div class="brand">🌍 Explorer World</div>
+  <div class="brand"><svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><ellipse cx="12" cy="12" rx="4" ry="9" fill="none" stroke="currentColor" stroke-width="1.2"/><line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="1.2"/></svg>Explorer World</div>
   <div class="pills">
     <div class="pill" id="roundPill">Round 1/5</div>
     <div class="pill" id="scorePill">0</div>
     <div class="pill" id="regionPill"></div>
-    <button class="pill btn" id="settingsBtn" title="Settings">⚙️</button>
+    <button class="pill btn" id="settingsBtn" title="Settings"><svg class="pill-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2.2"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2.2"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="7" cy="17" r="2.2"/></svg></button>
     <button class="pill btn" id="quitBtn" data-i18n="restart"></button>
   </div>
 </div>
@@ -44,13 +44,40 @@
 </div>
 
 <div id="langOverlay" class="overlay hidden">
+  <div class="scene-bg" aria-hidden="true">
+    <div class="aurora a1"></div>
+    <div class="aurora a2"></div>
+    <div class="aurora a3"></div>
+    <div class="stars"></div>
+  </div>
   <div class="panel hero-panel">
-    <div class="hero-globe">🌍</div>
+    <svg class="hero-globe" viewBox="0 0 120 120" aria-hidden="true">
+      <defs>
+        <radialGradient id="hgOcean" cx="35%" cy="30%" r="80%">
+          <stop offset="0%" stop-color="#6fe7ff"/>
+          <stop offset="40%" stop-color="#1e7fe8"/>
+          <stop offset="100%" stop-color="#0a1e5e"/>
+        </radialGradient>
+        <linearGradient id="hgLand" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#7dffb2"/>
+          <stop offset="100%" stop-color="#00c46a"/>
+        </linearGradient>
+      </defs>
+      <circle cx="60" cy="60" r="40" fill="url(#hgOcean)"/>
+      <path d="M38 46c6-8 14-6 18-2s10 2 12 6-6 8-12 8-8 4-14 2-8-10-4-14z" fill="url(#hgLand)" opacity=".9"/>
+      <path d="M70 74c6-2 12 2 10 6s-10 4-14 0-2-4 4-6z" fill="url(#hgLand)" opacity=".8"/>
+      <ellipse cx="60" cy="60" rx="40" ry="14" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1"/>
+      <ellipse cx="60" cy="60" rx="14" ry="40" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1"/>
+      <ellipse cx="60" cy="60" rx="30" ry="40" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1"/>
+      <circle cx="60" cy="60" r="40" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/>
+      <circle class="ring1" cx="60" cy="60" r="50" fill="none" stroke="rgba(0,229,255,.5)" stroke-width="1" stroke-dasharray="3 9"/>
+      <circle class="ring2" cx="60" cy="60" r="56" fill="none" stroke="rgba(124,77,255,.55)" stroke-width="1" stroke-dasharray="2 12"/>
+    </svg>
     <h1 class="hero-title">Explorer World</h1>
     <p class="hero-tag" data-i18n="heroTag"></p>
     <h2 data-i18n="chooseLang"></h2>
     <div class="lang-grid" id="langGrid"></div>
-    <button id="langNext" class="primary big" data-i18n="next"></button>
+    <button id="langNext" class="primary big"><span data-i18n="next"></span><span class="arrow">&#8594;</span></button>
   </div>
 </div>
 
@@ -67,10 +94,10 @@
     <h2 data-i18n="chooseDevice"></h2>
     <p class="lead" data-i18n="deviceHint"></p>
     <div class="device-grid">
-      <button id="devicePhone" data-i18n="phone"></button>
-      <button id="deviceTablet" data-i18n="tablet"></button>
-      <button id="deviceDesktop" data-i18n="desktop"></button>
-      <button id="deviceTV" data-i18n="tv"></button>
+      <button id="devicePhone"><svg class="dev-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><line x1="10.5" y1="18.5" x2="13.5" y2="18.5"/></svg><span data-i18n="phone"></span></button>
+      <button id="deviceTablet"><svg class="dev-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2.2"/><line x1="10" y1="18" x2="14" y2="18"/></svg><span data-i18n="tablet"></span></button>
+      <button id="deviceDesktop"><svg class="dev-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="9" y1="20.5" x2="15" y2="20.5"/><line x1="12" y1="16" x2="12" y2="20.5"/></svg><span data-i18n="desktop"></span></button>
+      <button id="deviceTV"><svg class="dev-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="6.5" width="18" height="12" rx="2"/><path d="M8.5 3L12 6.5L15.5 3"/></svg><span data-i18n="tv"></span></button>
     </div>
   </div>
 </div>
@@ -83,7 +110,7 @@
     <div id="tokStep1">
       <h2 data-i18n="tok1Title"></h2>
       <p class="lead" data-i18n-html="tok1Text"></p>
-      <button id="tokenSignupBtn" class="primary big">🔓 <span data-i18n="tok1Btn"></span></button>
+      <button id="tokenSignupBtn" class="primary big"><svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 7.5-1.9"/></svg><span data-i18n="tok1Btn"></span></button>
       <p class="fine" data-i18n="tok1Hint"></p>
       <button id="tokenLoggedBtn" class="btn-ghost" data-i18n="tok1Done"></button>
       <p class="fine"><span data-i18n="tokenTrouble"></span> <a href="https://forum.mapillary.com/t/how-can-i-get-access-token/7167" target="_blank" rel="noopener" data-i18n="linkHelp"></a></p>
@@ -91,7 +118,7 @@
     <div id="tokStep2" class="hidden">
       <h2 data-i18n="tok2Title"></h2>
       <p class="lead" data-i18n-html="tok2Text"></p>
-      <button id="tokenDashBtn" class="primary big">🔑 <span data-i18n="tok2Btn"></span></button>
+      <button id="tokenDashBtn" class="primary big"><svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="7.5" cy="16.5" r="3.5"/><path d="M10.2 13.8L20 4M15 9l3.2 3.2M12 12l2.2 2.2"/></svg><span data-i18n="tok2Btn"></span></button>
       <p class="fine" data-i18n="tok2Hint"></p>
       <input id="tokenInput" type="password" autocomplete="off" data-i18n-placeholder="tokenPlaceholder"/>
       <button id="tokenBtn" class="primary" data-i18n="tokenBtn"></button>
@@ -103,7 +130,7 @@
 
 <div id="startOverlay" class="overlay hidden">
   <div class="panel">
-    <h1>🌍 Explorer World</h1>
+    <h1><svg class="h1-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><ellipse cx="12" cy="12" rx="4" ry="9" fill="none" stroke="currentColor" stroke-width="1.2"/><line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="1.2"/></svg>Explorer World</h1>
     <p class="lead" data-i18n="gameLead"></p>
     <p data-i18n-html="controls"></p>
     <label for="regionSelect" data-i18n="region"></label>
@@ -116,8 +143,8 @@
       <option value="oceania" data-i18n="oceania"></option>
     </select>
     <button id="startBtn" class="primary" data-i18n="start"></button>
-    <button id="changeTokenBtn" class="btn-ghost" data-i18n="changeToken"></button>
-    <button id="introAgainBtn" class="btn-ghost" data-i18n="introAgain"></button>
+    <button id="changeTokenBtn" class="btn-ghost"><svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="7.5" cy="16.5" r="3.5"/><path d="M10.2 13.8L20 4M15 9l3.2 3.2M12 12l2.2 2.2"/></svg><span data-i18n="changeToken"></span></button>
+    <button id="introAgainBtn" class="btn-ghost"><svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2.2"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2.2"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="7" cy="17" r="2.2"/></svg><span data-i18n="introAgain"></span></button>
   </div>
 </div>
 
